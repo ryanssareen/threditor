@@ -1,21 +1,14 @@
 ---
-title: Denormalised username drift between /users and /skins broke every /u/[username] profile URL
-date: 2026-04-24
-category: logic-errors
-module: firebase-data-layer
-problem_type: logic_error
-component: database
-symptoms:
-  - /u/[username] returned 404 for every pre-M13 user despite the gallery "by <username>" label rendering the same string
-  - /users/{uid}.username held a defaultUsername hash slug (user-q8xl00buxodf) while /skins/{id}.ownerUsername held the email-prefix form (ryanssareen) for the same owner
-  - Unit tests for createSkinDoc passed because they asserted the write path in isolation, never cross-reading the two collections
-root_cause: logic_error
-resolution_type: code_fix
-severity: high
-tags: [denormalization, firestore, username, profile-pages, backfill-free-migration, read-write-consistency, m13]
+
+title: Denormalised username drift between /users and /skins broke every /u/\[username\] profile URL date: 2026-04-24 category: logic-errors module: firebase-data-layer problem_type: logic_error component: database symptoms:
+
+- /u/\[username\] returned 404 for every pre-M13 user despite the gallery "by " label rendering the same string
+- /users/{uid}.username held a defaultUsername hash slug (user-q8xl00buxodf) while /skins/{id}.ownerUsername held the email-prefix form (ryanssareen) for the same owner
+- Unit tests for createSkinDoc passed because they asserted the write path in isolation, never cross-reading the two collections root_cause: logic_error resolution_type: code_fix severity: high tags: \[denormalization, firestore, username, profile-pages, backfill-free-migration, read-write-consistency, m13\]
+
 ---
 
-# Denormalised username drift between /users and /skins broke every /u/[username] profile URL
+# Denormalised username drift between /users and /skins broke every /u/\[username\] profile URL
 
 ## Problem
 
@@ -31,8 +24,8 @@ A denormalised `username` field drifted between `/skins/{skinId}.ownerUsername` 
 ## What Didn't Work
 
 - **One-time data migration script.** Would have required Firebase CLI auth and a coordinated production deploy window; rejected in favour of a read-time fallback that ships with the same PR and needs no coordination.
-- **Linking cards to `/u/{ownerUid}`.** Sidesteps the mismatch but produces ugly URLs and gives up the `@username` affordance the whole `/u/[username]` route was built around.
-- **Querying `/users where displayName == X`.** `displayName` permits Unicode, spaces, and mixed casing — it is neither URL-safe nor guaranteed-unique, so it cannot serve as the slug.
+- **Linking cards to** `/u/{ownerUid}`**.** Sidesteps the mismatch but produces ugly URLs and gives up the `@username` affordance the whole `/u/[username]` route was built around.
+- **Querying** `/users where displayName == X`**.** `displayName` permits Unicode, spaces, and mixed casing — it is neither URL-safe nor guaranteed-unique, so it cannot serve as the slug.
 
 ## Solution
 
@@ -114,12 +107,16 @@ Neither fix alone is sufficient: write-time fixes the future, read-time fixes th
 ## Prevention
 
 - **Invariant: single constructor per denormalised field.** When two docs share a denormalised field, derive both values from a single variable at the call site — never re-derive one of them from a different source downstream. Codify this by accepting the value as a function parameter rather than computing it twice. Use a single exported constant (`USERNAME_PATTERN`) for any validation, not an inline regex.
+
 - **Mutable-source policy.** If the source field is mutable (usernames can change, display names can change, etc.), pick an explicit stance up front:
+
   1. **Fan-out on rename**: a transactional update that rewrites every denormalised copy in the same batch. Required when the denormalised field is used as a routing key or a join key.
   2. **Historical snapshot**: treat the denormalised copy as point-in-time and never query it as a key. Safe for display-only fields.
 
   Don't leave the choice implicit — future code assumes whatever shape it finds.
+
 - **Reverse-check fallbacks.** Any read-time fallback that routes through a denormalised field MUST verify the resolved record still owns the slug. The naive version — "any hit counts" — is a squatting vector: anyone who can set the denormalised field can hijack the route.
+
 - **Read-back test**: Add a round-trip assertion at the service layer — not just the write assertion. For any field meant to be queryable after write, do "create, rename, then query by the stale value" in the test (not just "create then query"):
 
   ```typescript
@@ -133,7 +130,9 @@ Neither fix alone is sufficient: write-time fixes the future, read-time fixes th
   ```
 
 - **Review heuristic**: Grep for any doc shape that appears in multiple collection writes. When the same logical concept (a display name, a slug, a counter key) appears in both, enforce a single canonical source.
+
 - **Preview-test every SEO/URL surface on existing data** before shipping a route that uses a denormalised field as a routing key. Unit tests catch write-path bugs; only end-to-end navigation catches cross-collection drift.
+
 - **Bias toward write-time + read-time paired fixes** when refactoring denormalised data. A pure write-time fix creates a "works for new rows only" cliff; a pure read-time fix keeps the invariant broken. Pair them so you can deploy without a migration window.
 
 ## Related Issues
