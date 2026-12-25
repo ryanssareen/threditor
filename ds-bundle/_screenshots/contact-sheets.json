@@ -1,0 +1,14 @@
+[
+  {
+    "sheet": 1,
+    "components": [
+      "LandingFeatures",
+      "LandingFooter",
+      "LandingHero",
+      "LandingStrip",
+      "MarketingHeader",
+      "SkinCard",
+      "TemplateCard"
+    ]
+  }
+]

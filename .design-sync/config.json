@@ -1,0 +1,22 @@
+{
+  "pkg": "threditor-app",
+  "globalName": "ThreditorApp",
+  "shape": "package",
+  "buildCmd": "bash .design-sync/build-ds.sh",
+  "cssEntry": "ds.css",
+  "tsconfig": "../tsconfig.json",
+  "readmeHeader": ".design-sync/conventions.md",
+  "componentSrcMap": {
+    "GallerySkin": null,
+    "TemplateMeta": null
+  },
+  "overrides": {
+    "MarketingHeader": {
+      "cardMode": "column"
+    },
+    "TemplateCard": {
+      "cardMode": "column"
+    }
+  },
+  "projectId": "447746e3-c83e-43cd-a390-6241a8c3b418"
+}

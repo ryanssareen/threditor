@@ -1,0 +1,35 @@
+{
+  "styleChanged": false,
+  "anchorUsed": false,
+  "anchorReason": "not_provided",
+  "keyedBy": "renderHashes",
+  "unchanged": [],
+  "changed": [],
+  "added": [
+    "LandingFeatures",
+    "LandingFooter",
+    "LandingHero",
+    "LandingStrip",
+    "MarketingHeader",
+    "SkinCard",
+    "TemplateCard"
+  ],
+  "removed": [],
+  "renderChurned": [],
+  "upload": {
+    "any": true,
+    "components": [
+      "LandingFeatures",
+      "LandingFooter",
+      "LandingHero",
+      "LandingStrip",
+      "MarketingHeader",
+      "SkinCard",
+      "TemplateCard"
+    ],
+    "deletePaths": [],
+    "bundle": true,
+    "styling": true,
+    "aux": true
+  }
+}

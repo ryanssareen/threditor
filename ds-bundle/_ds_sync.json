@@ -1,0 +1,49 @@
+{
+  "shape": "package",
+  "styleSha": "1145a27715860c573d61dab9b7691a7dd01f5b194d4fa8c5cdd01a247b22e4df",
+  "renderHashes": {
+    "LandingFeatures": "107e07a021de8151",
+    "LandingFooter": "c2284a0f5e809eac",
+    "LandingHero": "6fe4dc561f9a7ac7",
+    "LandingStrip": "5246015d5182d2e3",
+    "MarketingHeader": "e3349af9e812a2b3",
+    "SkinCard": "d58da512632fd177",
+    "TemplateCard": "8f00bdf917175504"
+  },
+  "sourceKeys": {
+    "LandingFeatures": "540b138d16d639ea",
+    "LandingFooter": "e6a8e275cc9bfba6",
+    "LandingHero": "d3919b4161d12f8e",
+    "LandingStrip": "a8a76aa94a3bae94",
+    "MarketingHeader": "10273b149368f505",
+    "SkinCard": "31c856ea0b815728",
+    "TemplateCard": "45cfd9c7470e7b3f"
+  },
+  "keyRecipe": 7,
+  "scriptsSha": "5741b18a21a90534",
+  "sourceHashes": {
+    "components/general/LandingFeatures/LandingFeatures.jsx": "926bf8b3e57a",
+    "components/general/LandingFeatures/LandingFeatures.d.ts": "1f1707e2d801",
+    "components/general/LandingFeatures/LandingFeatures.prompt.md": "a8964d4625bc",
+    "components/general/LandingFooter/LandingFooter.jsx": "3e21162f0b58",
+    "components/general/LandingFooter/LandingFooter.d.ts": "7c7f24a55237",
+    "components/general/LandingFooter/LandingFooter.prompt.md": "cfa846de4212",
+    "components/general/LandingHero/LandingHero.jsx": "797f036923ed",
+    "components/general/LandingHero/LandingHero.d.ts": "d3dd44f79749",
+    "components/general/LandingHero/LandingHero.prompt.md": "e6884a3ed758",
+    "components/general/LandingStrip/LandingStrip.jsx": "a3922f9b1f6b",
+    "components/general/LandingStrip/LandingStrip.d.ts": "ed354ce7810c",
+    "components/general/LandingStrip/LandingStrip.prompt.md": "5ef95fd9524e",
+    "components/general/MarketingHeader/MarketingHeader.jsx": "d7e1ded84903",
+    "components/general/MarketingHeader/MarketingHeader.d.ts": "e16b151742b5",
+    "components/general/MarketingHeader/MarketingHeader.prompt.md": "67dd6b50965b",
+    "components/general/SkinCard/SkinCard.jsx": "9e681e8b1622",
+    "components/general/SkinCard/SkinCard.d.ts": "f27aaaa8a0ef",
+    "components/general/SkinCard/SkinCard.prompt.md": "b87afce5a3a2",
+    "components/general/TemplateCard/TemplateCard.jsx": "2806ba19d04a",
+    "components/general/TemplateCard/TemplateCard.d.ts": "387350ca3d36",
+    "components/general/TemplateCard/TemplateCard.prompt.md": "21b1915335e1"
+  },
+  "auxSha": "ac7e698d68bf9b90",
+  "bundleSha12": "c1bee22b6fc4"
+}

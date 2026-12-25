@@ -1,0 +1,76 @@
+{
+  "global": "ThreditorApp",
+  "pkg": "threditor-app",
+  "pkgDir": "/Users/ryan/Desktop/threditor/ds-lib",
+  "extraEntries": [],
+  "exported": [
+    "LandingFeatures",
+    "LandingFooter",
+    "LandingHero",
+    "LandingStrip",
+    "MarketingHeader",
+    "SkinCard",
+    "TemplateCard"
+  ],
+  "storybookStatic": null,
+  "keyRecipe": 7,
+  "cfgSliceGlobal": "a139d95ad8ab0a8ba08b44a258c54602e36090304087f48fe923c61aa5a8ae08",
+  "components": [
+    {
+      "name": "LandingFeatures",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "540b138d16d639ea",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "LandingFooter",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "e6a8e275cc9bfba6",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "LandingHero",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "d3919b4161d12f8e",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "LandingStrip",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "a8a76aa94a3bae94",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "MarketingHeader",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "10273b149368f505",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "SkinCard",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "31c856ea0b815728",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "TemplateCard",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "45cfd9c7470e7b3f",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    }
+  ]
+}

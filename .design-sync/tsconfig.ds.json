@@ -1,0 +1,22 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": false,
+    "noEmit": false,
+    "noEmitOnError": false,
+    "outDir": "../ds-lib",
+    "rootDir": "../src/ds",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "es2020",
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "incremental": false,
+    "composite": false,
+    "plugins": []
+  },
+  "include": ["../src/ds"]
+}
